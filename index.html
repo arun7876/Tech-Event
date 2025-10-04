@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Blaze 2026</title>
+
+  <!-- Premium Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --primary: #7A38FC;
+      --secondary: #38bdf8;
+      --text-light: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .menus, .contact {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .menus li a, .contact li a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+    .menus li a:hover, .contact li a:hover {
+      color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10rem 5% 6rem;
+      background: linear-gradient(to bottom right, rgba(122,56,252,0.1), rgba(56,189,248,0.1));
+    }
+    .hero h5 { color: var(--secondary); font-weight: 600; letter-spacing: 2px; }
+    .hero h1 { font-size: 3rem; margin: 1rem 0; font-weight: 700; }
+    .hero span.blaze { color: var(--primary); }
+    .hero p { max-width: 700px; color: var(--muted); }
+
+    .hero-buttons { display: flex; gap: 1.5rem; margin-top: 2rem; }
+    .hero-buttons a {
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .register-btn { background: var(--primary); color: white; }
+    .register-btn:hover { background: #5b21b6; }
+    .schedule-btn { border: 2px solid var(--secondary); color: var(--secondary); }
+    .schedule-btn:hover { background: var(--secondary); color: #0f172a; }
+
+    /* ACHIEVEMENT */
+    .Achievement { padding: 6rem 5%; text-align: center; }
+    .Achievement .title h1 { font-size: 2rem; margin-bottom: 1rem; color: var(--primary); }
+    .Achievers-detail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .common-Achievers {
+      background: rgba(255,255,255,0.05);
+      padding: 1rem;
+      border-radius: 1rem;
+      transition: transform 0.3s;
+    }
+    .common-Achievers:hover { transform: translateY(-8px); }
+    .common-Achievers img { width: 100%; border-radius: 0.5rem; }
+    .common-Achievers h3 { margin-top: 0.8rem; }
+    .common-Achievers h6 { color: var(--muted); font-weight: 400; }
+
+    /* GALLERY */
+    .Gallery-container { padding: 6rem 5%; text-align: center; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .gallery img { width: 100%; border-radius: 0.75rem; transition: transform 0.3s; }
+    .gallery img:hover { transform: scale(1.05); }
+
+    .btn a { display: inline-block; margin-top: 1.5rem; padding: 0.8rem 1.6rem; background: var(--primary); color: #fff; border-radius: 9999px; text-decoration: none; font-weight: 600; }
+
+    /* FOOTER */
+    .footer { background: #0a0f1e; padding: 4rem 5%; text-align: center; }
+    .footer h1 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary); }
+    .footer p { color: var(--muted); margin-bottom: 0.5rem; }
+    .Subscribe { display: flex; justify-content: center; margin-top: 2rem; gap: 1rem; }
+    .Subscribe input { padding: 0.8rem; border-radius: 9999px; border: none; width: 250px; }
+    .Subscribe button { background: var(--secondary); border: none; border-radius: 9999px; padding: 0.8rem 1.6rem; font-weight: 600; cursor: pointer; transition: 0.3s; }
+    .Subscribe button:hover { background: #0284c7; color: #fff; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero-buttons { flex-direction: column; }
+      .Subscribe { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="nav-bar">
+    <div class="logo"><h1>TECH BLAZE</h1></div>
+    <ul class="menus">
+      <li><a href="#" style="color: var(--primary);">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#achievement">Achievement</a></li>
+    </ul>
+    <ul class="contact">
+      <li><a href="#footer">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h5>14-15 FEBRUARY | MGR AUDITORIUM | HITS CAMPUS</h5>
+    <h1>TECH <span class="blaze">BLAZE ‘26</span></h1>
+    <p>TECH BLAZE ’26 is a college-level technical symposium hosted at Hindustan Institute of Technology and Science, Chennai, focusing on Technology, Cybersecurity, and Coding.</p>
+    <div class="hero-buttons">
+      <a href="/signin/signin.html" class="register-btn">Register</a>
+      <a href="#schedule" class="schedule-btn">See Schedule</a>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievement" class="Achievement">
+    <div class="title">
+      <h1>Meet the Achievers of Tech Blaze'25</h1>
+      <a href="/Achievement/achievement.html" style="color: var(--secondary); font-weight:600;">View All Achievers</a>
+    </div>
+    <div class="Achievers-detail">
+      <div class="common-Achievers">
+        <img src="../images/home/prayer.jpg" alt="Mohan">
+        <h3>Mohan</h3>
+        <h6>Winner - Webinar</h6>
+      </div>
+      <div class="common-Achievers">
+        <img src="../images/home/founder blk.jpg" alt="Deepak">
+        <h3>Deepak</h3>
+        <h6>Winner - Webinar</h6>
+      </div>
+      <div class="common-Achievers">
+        <img src="../images/home/img1.jpg" alt="Rajesh">
+        <h3>Rajesh</h3>
+        <h6>Winner - Webinar</h6>
+      </div>
+      <div class="common-Achievers">
+        <img src="../images/home/main blk.png" alt="Manoj">
+        <h3>Manoj</h3>
+        <h6>Winner - Webinar</h6>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="Gallery-container">
+    <header>
+      <h1>Gallery – TechBlaze '25</h1>
+      <h5>Step into the highlights of TechBlaze ‘25! From thrilling technical events to innovative project showcases ✨</h5>
+    </header>
+    <div class="gallery">
+      <img src="../images/home/hall.jpg" alt="Hall">
+      <img src="../images/home/chief guest.jpg" alt="Chief Guest">
+      <img src="../images/home/stage.jpg" alt="Stage">
+      <img src="../images/home/founder blk.jpg" alt="Founder">
+      <img src="../images/home/prayer.jpg" alt="Prayer">
+      <img src="../images/home/img1.jpg" alt="Student">
+    </div>
+    <div class="btn"><a href="/Gallery/gallery.html">View more</a></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="footer">
+    <div class="Notify">
+      <h1>Never miss a single update</h1>
+      <p>Stay informed with all the latest updates and news about our events.</p>
+      <p>Exciting and innovative gatherings in the world of technology await!</p>
+    </div>
+    <div class="Subscribe">
+      <input type="email" placeholder="Enter your email address">
+      <button>Submit</button>
+    </div>
+  </footer>
+
+</body>
+</html>
